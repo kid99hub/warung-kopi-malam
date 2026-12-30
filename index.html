@@ -1,235 +1,259 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Warung Kopi — Shift Terakhir</title>
-<meta name="description" content="Jaga warung kopi pinggir rel 00.00–05.00. Layani manusia. Tolak yang bukan.">
+<meta name="description" content="Jaga warung kopi 00.00–05.00. Layani manusia. Tolak yang bukan.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;
- font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 #app{position:fixed;inset:0;background:#000}
-#vid,#poster,#backImg,#jump{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#vid{z-index:1}#poster{z-index:0}
-#backImg{z-index:2;display:none;filter:brightness(.9)}
-#vig{position:absolute;inset:0;z-index:3;pointer-events:none;
- background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.78) 100%)}
-#dark{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;transition:opacity 1s}
-.hud{position:absolute;z-index:6;text-shadow:0 2px 8px #000}
-#clock{top:10px;left:14px;font-size:30px;font-weight:700;letter-spacing:1px}
-#lamps{top:48px;left:15px;font-size:19px;letter-spacing:4px}
-#rulesBtn{position:absolute;z-index:8;top:10px;right:10px;padding:11px 16px;font-size:16px;
- font-weight:700;font-family:inherit;color:#1c1408;background:#f5d98b;border:2px solid #8a6a2a;
- border-radius:12px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.7)}
-#rules{position:absolute;z-index:9;top:62px;right:10px;width:min(360px,92vw);display:none;
- background:rgba(16,13,9,.97);border:2px solid #f5d98b;border-radius:14px;padding:16px 18px;
- box-shadow:0 14px 44px rgba(0,0,0,.9)}
-#rules h3{margin:0 0 10px;font-size:17px;letter-spacing:1px;color:#f5d98b}
-#ruleList div{font-size:17px;line-height:1.5;font-weight:600;padding:8px 10px;margin:6px 0;
- background:rgba(255,255,255,.07);border-radius:9px}
-#ruleList div.new{background:rgba(190,30,25,.32);outline:2px solid #ff5a4e}
-#ruleList .jam{display:inline-block;background:#f5d98b;color:#1c1408;font-weight:800;
- border-radius:6px;padding:0 7px;margin-right:8px;font-size:15px}
-#rulesClose{margin-top:10px;width:100%;padding:12px;font-size:16px;font-weight:700;
- font-family:inherit;border-radius:10px;border:0;background:#f5d98b;color:#1c1408;cursor:pointer}
-#mirror{position:absolute;z-index:6;left:10px;bottom:214px;width:104px;aspect-ratio:4/3;
- cursor:zoom-in;border:3px solid #8a6a2a;border-radius:10px;overflow:hidden;background:#111;
- box-shadow:0 6px 18px rgba(0,0,0,.85);display:none}
-#mirror img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:brightness(.8) sepia(.25)}
-#mirror span{position:absolute;left:0;right:0;bottom:0;font-size:11px;font-weight:700;text-align:center;
- background:rgba(0,0,0,.72);padding:3px 2px;color:#ffe9bd}
-#mirrorZoom{position:absolute;inset:0;z-index:15;display:none;background:#000;cursor:zoom-out}
-#mirrorZoom img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:brightness(.85) sepia(.25)}
-#mirrorZoom div{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;font-weight:700;
- background:rgba(0,0,0,.7);padding:9px 18px;border-radius:20px;font-size:15px;white-space:nowrap}
-#dialog{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:126px;
- width:min(680px,96vw);text-align:center;pointer-events:none}
-#line{font-size:clamp(19px,3.6vw,27px);font-weight:700;line-height:1.35;
- background:rgba(0,0,0,.62);padding:9px 16px;border-radius:10px;display:inline-block}
-#cue{margin-top:8px;font-size:16px;font-weight:600;color:#ffd98a;text-shadow:0 2px 6px #000;min-height:21px}
-#caption{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:92px;font-size:15px;
- font-weight:600;color:#dbe4ff;background:rgba(0,0,0,.6);padding:4px 14px;border-radius:20px;
- display:none;white-space:nowrap;max-width:96vw}
-#btns{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:14px;display:none;
- gap:10px;width:min(680px,97vw)}
-#btns button{flex:1;padding:17px 4px;font-size:18px;font-weight:800;font-family:inherit;
- border-radius:12px;border:2px solid #999;background:rgba(18,14,9,.92);color:#fff;cursor:pointer}
-#btns button:active{transform:scale(.97)}
-#bServe{border-color:#8fbf6a}#bRefuse{border-color:#e06a5a}#bBack{border-color:#8aa6d8}
-#btns button:disabled{opacity:.38}
-.screen{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;
- justify-content:center;text-align:center;padding:24px;background:rgba(0,0,0,.72)}
-.screen h1{font-size:clamp(36px,9vw,66px);margin:0 0 6px;letter-spacing:3px;font-weight:900}
-.screen p{max-width:580px;line-height:1.65;font-size:17px}
-.big{margin-top:16px;padding:16px 42px;font-size:20px;font-weight:800;font-family:inherit;
- background:#f5d98b;color:#1c1408;border:0;border-radius:12px;cursor:pointer}
-#receipt{background:#f6efdc;color:#1c1c1c;width:min(390px,93vw);padding:22px;font-size:16px;
- font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;line-height:1.55;
- box-shadow:0 12px 44px #000;transform:rotate(-1deg)}
-#receipt h2{text-align:center;margin:0 0 4px}#receipt hr{border-top:2px dashed #777}
-#jump{z-index:20;display:none}
-#jumpTxt{position:absolute;inset:0;z-index:21;display:none;align-items:center;justify-content:center;
- font-size:clamp(30px,9vw,64px);font-weight:900;letter-spacing:2px;color:#fff;
- text-shadow:0 0 30px #c00,0 4px 10px #000;text-align:center}
-#flash{position:absolute;inset:0;z-index:19;background:#fff;opacity:0;pointer-events:none}
-.ad{margin-top:14px;font-size:14px;opacity:.9}.ad a{color:#ffd98a;font-weight:700}
-@media(max-height:500px){#mirror{bottom:118px;width:88px}#dialog{bottom:104px}#clock{font-size:24px}}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bg{z-index:0;filter:brightness(.85)}
+#custWrap{position:absolute;z-index:2;inset:0;display:none;align-items:flex-end;justify-content:center;pointer-events:none}
+#cust{width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:50% 100%;transition:transform 6s linear,opacity .8s;filter:brightness(.92)}
+#shadow{position:absolute;z-index:1;left:50%;bottom:9%;width:46%;height:6%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 70%);display:none}
+#table{position:absolute;z-index:3;left:0;right:0;bottom:0;height:17%;background:linear-gradient(#4a2f18,#241305);border-top:6px solid #6b4525;display:none}
+#item{position:absolute;z-index:4;left:50%;bottom:11%;transform:translateX(-50%);font-size:52px;display:none;filter:drop-shadow(0 6px 6px #000)}
+#dark{position:absolute;inset:0;z-index:5;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s}
+#vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.8) 100%)}
+#backImg{z-index:6;display:none}
+#hand{position:absolute;z-index:7;right:8%;top:22%;font-size:110px;color:#8f0f0f;opacity:0;transform:rotate(-18deg);filter:blur(1px) drop-shadow(0 0 8px #500);pointer-events:none;transition:opacity .4s}
+#watcher{position:absolute;z-index:2;left:6%;top:16%;font-size:64px;opacity:0;filter:brightness(0);pointer-events:none}
+.hud{position:absolute;z-index:10;text-shadow:0 2px 8px #000}
+#clock{top:10px;left:14px;font-size:32px;font-weight:800;letter-spacing:1px}
+#pauseBtn{top:12px;left:118px;width:40px;height:40px;border-radius:10px;border:2px solid #fff;background:rgba(0,0,0,.55);color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+#lamps{top:52px;left:14px;display:flex;gap:5px}
+#lamps i{width:44px;height:12px;background:#ffd75e;border-radius:3px;box-shadow:0 0 12px #ffd75e}
+#lamps i.off{background:#333;box-shadow:none}
+#note{top:78px;left:12px;width:min(230px,52vw);background:#fff3a6;color:#241d08;padding:10px 12px;font-size:14.5px;font-weight:700;line-height:1.45;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.7);display:none}
+#note b{display:block;font-size:12px;letter-spacing:1px;margin-bottom:4px}
+#cctv{position:absolute;z-index:10;top:10px;right:10px;width:min(190px,42vw);aspect-ratio:4/3;border:3px solid #234;border-radius:8px;overflow:hidden;display:none;background:#021207;box-shadow:0 8px 24px #000}
+#cctv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(1) hue-rotate(70deg) brightness(.85) contrast(1.15)}
+#cctv span{position:absolute;top:3px;left:7px;font-size:12px;font-weight:800;color:#7dff9a;text-shadow:0 1px 3px #000}
+#dialog{position:absolute;z-index:10;left:50%;transform:translateX(-50%);bottom:138px;width:min(680px,96vw);text-align:center;pointer-events:none}
+#line{font-size:clamp(19px,3.6vw,27px);font-weight:700;line-height:1.35;background:rgba(0,0,0,.68);padding:9px 16px;border-radius:10px;display:inline-block;min-height:24px}
+#caption{position:absolute;z-index:10;left:50%;transform:translateX(-50%);bottom:104px;font-size:15px;font-weight:600;color:#dbe4ff;background:rgba(0,0,0,.62);padding:4px 14px;border-radius:20px;display:none;white-space:nowrap;max-width:96vw}
+#patienceWrap{position:absolute;z-index:10;left:50%;transform:translateX(-50%);bottom:88px;width:min(680px,96vw);height:10px;background:rgba(255,255,255,.22);border-radius:6px;display:none;overflow:hidden}
+#patience{height:100%;width:100%;background:#ffd75e}
+#btns{position:absolute;z-index:11;left:50%;transform:translateX(-50%);bottom:14px;display:none;gap:10px;width:min(720px,97vw);align-items:stretch}
+#btns button{padding:18px 4px;font-size:19px;font-weight:900;font-family:inherit;border-radius:12px;border:0;color:#fff;cursor:pointer}
+#btns button:active{transform:scale(.97)}#btns button:disabled{opacity:.35}
+#bRefuse{flex:2;background:#b91c1c}#bServe{flex:2;background:#0f766e}
+#bBack{flex:1;background:rgba(20,20,25,.92);border:2px solid #8aa6d8!important;font-size:15px!important}
+.screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(assets/warung.jpg) center/cover}
+#menu h1{font-size:clamp(42px,11vw,82px);margin:0;letter-spacing:3px;font-weight:900;text-shadow:0 4px 24px #000}
+#menu .sub{letter-spacing:6px;font-weight:800}
+#menu p{max-width:560px;line-height:1.6;font-size:17px;text-shadow:0 2px 8px #000}
+.big{margin-top:14px;padding:17px 44px;font-size:21px;font-weight:900;font-family:inherit;border:0;border-radius:12px;cursor:pointer}
+#btnStart{background:#dc2626;color:#fff}
+.card{background:#f7efdb;color:#1d1a12;width:min(440px,94vw);padding:26px;border-top:10px solid #0f766e;border-radius:6px;box-shadow:0 18px 60px #000;text-align:left;line-height:1.6;font-size:17px}
+.card h2{margin:0 0 12px;font-size:26px}.card .rule{font-weight:900;font-size:20px}
+.card button{width:100%;margin-top:16px;padding:15px;font-size:18px;font-weight:900;font-family:inherit;border:0;border-radius:10px;background:#0f766e;color:#fff;cursor:pointer}
+.card input[type=range]{width:100%;height:36px}
+#overlay{background:rgba(0,0,0,.72);display:none}
+#receipt{background:#f6efdc;color:#1c1c1c;width:min(400px,94vw);padding:24px;font-size:16.5px;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;line-height:1.6;box-shadow:0 12px 44px #000;transform:rotate(-1deg)}
+#receipt h2{text-align:center;margin:0}#receipt hr{border:0;border-top:2px dashed #777}
+#jump{z-index:30;display:none}
+#blackout{position:absolute;inset:0;z-index:29;background:#000;display:none}
+.ad{margin-top:14px;font-size:14px}.ad a{color:#ffd98a;font-weight:700}
+@media(max-height:500px){#cust{height:96%}#dialog{bottom:104px}#caption{bottom:80px}#patienceWrap{bottom:68px}#btns button{padding:12px 4px}#note{font-size:12.5px;width:200px}#cctv{width:150px}#clock{font-size:24px}#pauseBtn{left:96px}}
 </style></head><body><div id="app">
-<img id="poster" src="assets/warung.jpg" alt="">
-<video id="vid" muted playsinline preload="auto" poster="assets/warung.jpg"></video>
-<img id="backImg" src="assets/dapur.jpg" alt="">
-<div id="dark"></div><div id="vig"></div>
-<div class="hud" id="clock">00.00</div><div class="hud" id="lamps">💡💡💡</div>
-<button id="rulesBtn">📒 Aturan</button>
-<div id="rules"><h3>BUKU CATATAN WARUNG</h3><div id="ruleList"></div>
-<button id="rulesClose">Tutup — ingat semuanya</button></div>
-<div id="mirror"><img id="mirrorImg" src="assets/warung.jpg" alt=""><span>🪞 cermin · ketuk zoom</span></div>
-<div id="dialog"><div id="line"></div><div id="cue"></div></div>
-<div id="caption"></div>
+<img class="layer" id="bg" src="assets/warung.jpg" alt="">
+<div id="watcher">🧍</div><div id="shadow"></div>
+<div id="custWrap"><video id="cust" muted playsinline preload="auto"></video></div>
+<div id="table"></div><div id="item">☕</div>
+<div id="dark"></div><div id="vig"></div><div id="hand">🖐</div>
+<img class="layer" id="backImg" src="assets/dapur.jpg" alt="">
+<div class="hud" id="clock">00.00</div><button class="hud" id="pauseBtn">❚❚</button>
+<div class="hud" id="lamps"><i></i><i></i><i></i></div>
+<div class="hud" id="note"><b>CATATAN PENJAGA SEBELUMNYA</b><span id="noteTxt"></span></div>
+<div id="cctv"><img id="cctvImg" src="assets/warung.jpg" alt=""><span>● CCTV WARUNG</span></div>
+<div id="dialog"><div id="line"></div></div><div id="caption"></div>
+<div id="patienceWrap"><div id="patience"></div></div>
 <div id="btns"><button id="bRefuse">✋ Tolak</button><button id="bBack">👀 Lihat belakang</button><button id="bServe">☕ Layani</button></div>
-<div id="mirrorZoom"><img id="mirrorZoomImg" src="assets/warung.jpg" alt=""><div>cermin warung — ketuk untuk kembali</div></div>
-<img id="jump" src="assets/jumpscare.jpg" alt=""><div id="jumpTxt">DIA BUKAN MANUSIA</div><div id="flash"></div>
-<div class="screen" id="menu">
-<h1>WARUNG KOPI</h1><div style="letter-spacing:5px;font-weight:700;opacity:.9">SHIFT TERAKHIR</div>
-<p>Kamu <b>Raka</b>, jaga warung kopi pinggir rel, 00.00–05.00.<br>
-Sebagian pelanggan bukan manusia. Layani manusia. Tolak sisanya.<br>
-Salah layani = selesai. Salah tolak = satu lampu warung padam.<br>
-Perhatikan cara mereka <b>bergerak</b> — yang asli melangkah, yang bukan meluncur.</p>
-<p style="font-size:15px;opacity:.9">🎧 Pakai headphone. ⚠️ Berisi jumpscare wajah dan suara keras mendadak.</p>
-<button class="big" id="btnStart">Mulai Shift</button>
-<div class="ad">Poster di dinding: <b>KOPI SENJA</b> — “yang pulang, biar pulang.”<br>
-Dukung pembuatnya: <a href="https://saweria.co/jferdinand1782" target="_blank">saweria.co/jferdinand1782</a></div>
-</div>
-<div class="screen" id="end" style="display:none"><div id="receipt"></div>
-<button class="big" id="btnAgain">Shift Lagi</button>
-<button class="big" id="btnShare" style="background:#2a2a2a;color:#fff">📋 Salin Struk</button>
-<div class="ad">KOPI SENJA — terima kasih sudah mampir.<br><a href="https://saweria.co/jferdinand1782" target="_blank">saweria.co/jferdinand1782</a></div></div>
+<div id="blackout"></div><img class="layer" id="jump" src="assets/jumpscare.jpg" alt="">
+<div class="screen" id="menu"><h1>WARUNG KOPI</h1><div class="sub">SHIFT TERAKHIR</div>
+<p>Kamu <b>Raka</b>. Jaga warung kopi pinggir rel, 00.00–05.00.<br>Layani manusia. Tolak yang bukan.</p>
+<p>⚠️ Game ini berisi <b>jumpscare</b> wajah dan suara keras mendadak.<br>🎧 Pakai headphone.</p>
+<div id="best"></div><button class="big" id="btnStart">Clock in</button>
+<div class="ad">Poster: <b>KOPI SENJA</b> · <a href="https://saweria.co/jferdinand1782" target="_blank">saweria.co/jferdinand1782</a></div></div>
+<div class="screen" id="overlay"><div class="card" id="card"></div></div>
+<div class="screen" id="end" style="display:none;background:rgba(0,0,0,.78)"><div id="receipt"></div>
+<button class="big" id="btnAgain" style="background:#dc2626;color:#fff">Clock in lagi</button>
+<button class="big" id="btnShare" style="background:#2a2a2a;color:#fff;padding:13px 30px;font-size:17px">📋 Salin / bagikan struk</button>
+<div class="ad">KOPI SENJA — yang pulang, biar pulang · <a href="https://saweria.co/jferdinand1782" target="_blank">Saweria</a></div></div>
 </div>
 <script>
-const $=id=>document.getElementById(id),vid=$('vid');
-/* Demo klip video v5: 2 pelanggan bukti.
-   Manusia: jalan natural datang, duduk, idle (loop ekor klip 6.0–10.1 dtk).
-   Makhluk: meluncur tanpa bob, kepala miring ditahan (loop ekor 3.0–5.1 dtk). */
-const CUSTOMERS=[
- {id:'ojek',creature:false,min:25,src:'klip-bukti/ojek-manusia.mp4',poster:'klip-bukti/ojek-poster.jpg',
-  idleFrom:6.0,arriveAt:5.6,mirror:'klip-bukti/ojek-poster.jpg',
-  line:'Kopi hitam satu, Mas. Gulanya dikit aja.',
-  cue:'(langkahnya napak. dia duduk, bernapas, gelisah biasa.)',cap:'(langkah kaki di aspal basah)'},
- {id:'nenek',creature:true,min:75,src:'klip-bukti/nenek-makhluk.mp4',poster:'klip-bukti/nenek-poster.jpg',
-  idleFrom:3.0,arriveAt:2.6,mirror:'assets/warung.jpg',
-  line:'Teh tawar hangat, Nak.',
-  cue:'(dia tidak melangkah. dia meluncur. kepalanya miring — dan tidak kembali.)',
-  cap:'(...tidak ada suara langkah)'}];
-const RULES=[
- ['00.00','Perhatikan cara mereka bergerak. Manusia melangkah. Yang bukan, meluncur.'],
- ['01.00','Tolak yang tidak muncul di cermin warung.'],
- ['02.00','Tolak yang sudah pernah datang malam ini. Tolak uang tahun yang belum terbit.'],
- ['03.00','Tolak yang memanggil nama panggilan masa kecilmu.'],
- ['04.00','Tolak yang tidak berkedip. Ingat semuanya.']];
-let S=null,AC=null;
-function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
-function tone(f,d,type,g){const ac=audio();if(!ac)return;const o=ac.createOscillator(),gn=ac.createGain();o.type=type||'sine';o.frequency.value=f;gn.gain.setValueAtTime(g||.08,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(gn).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
-function scream(){const ac=audio();if(!ac)return;const t=ac.currentTime;
- const nb=ac.createBuffer(1,ac.sampleRate*1.4,ac.sampleRate),ch=nb.getChannelData(0);
- for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,.6);
- const ns=ac.createBufferSource();ns.buffer=nb;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;
- const ng=ac.createGain();ng.gain.setValueAtTime(.95,t);ng.gain.exponentialRampToValueAtTime(.001,t+1.4);
- ns.connect(hp).connect(ng).connect(ac.destination);ns.start(t);
- [1500,1900,1150].forEach((f0,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';
-  o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(280+i*60,t+.85);
-  g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+1.05);
-  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=2;
-  o.connect(bp).connect(g).connect(ac.destination);o.start(t);o.stop(t+1.1)});
- const sub=ac.createOscillator(),sg=ac.createGain();sub.type='sine';sub.frequency.setValueAtTime(95,t);
- sub.frequency.exponentialRampToValueAtTime(38,t+.7);sg.gain.setValueAtTime(.9,t);sg.gain.exponentialRampToValueAtTime(.001,t+.9);
- sub.connect(sg).connect(ac.destination);sub.start(t);sub.stop(t+1)}
-function caption(t,ms){const c=$('caption');c.textContent=t;c.style.display='block';clearTimeout(c._t);c._t=setTimeout(()=>c.style.display='none',ms||3400)}
-function fmt(m){return String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0')}
-function showRules(open){$('rules').style.display=open?'block':'none'}
-function updateHUD(){$('clock').textContent=fmt(S.min);
- $('lamps').textContent='💡'.repeat(Math.max(0,S.lights))+'🌑'.repeat(3-Math.max(0,S.lights));
- $('dark').style.opacity=[0,.28,.55,.88][3-Math.max(0,S.lights)]||0;
- const h=Math.min(4,Math.floor(S.min/60));
- $('rulesBtn').textContent='📒 Aturan ('+(h+1)+')';
- $('ruleList').innerHTML=RULES.slice(0,h+1).map((r,i)=>
-  '<div class="'+(i===h?'new':'')+'"><span class="jam">'+r[0]+'</span>'+r[1]+'</div>').join('')}
-function newGame(){S={min:0,lights:3,idx:0,right:0,sales:0,cur:null,looking:false,over:false,cause:'',phase:'idle',_done:false};
- $('menu').style.display='none';$('end').style.display='none';
- $('jump').style.display='none';$('jumpTxt').style.display='none';
- updateHUD();showRules(true);setTimeout(()=>showRules(false),4500);nextCustomer()}
+const $=id=>document.getElementById(id),vid=$('cust');
+const FACES=[
+ {id:'ojek',video:'klip-bukti/ojek-manusia.mp4',img:'klip-bukti/ojek-poster.jpg',idle:6,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
+ {id:'nenek',video:'klip-bukti/nenek-makhluk.mp4',img:'klip-bukti/nenek-poster.jpg',idle:3,order:'Teh tawar hangat, Nak.',item:'🍵',price:4000},
+ {id:'jas',img:'assets/pelanggan-jas.jpg',order:'Kopi susu. Yang panas.',item:'☕',price:8000},
+ {id:'merah',img:'assets/pelanggan-merah.jpg',order:'Indomie goreng, pedas.',item:'🍜',price:12000},
+ {id:'jas2',img:'assets/pelanggan-jas-flip.jpg',order:'Es teh sama gorengan dua.',item:'🧋',price:7000},
+ {id:'merah2',img:'assets/pelanggan-merah-flip.jpg',order:'Kopi tubruk. Jangan diaduk.',item:'☕',price:6000},
+ {id:'ojek2',img:'assets/pelanggan-ojek.jpg',order:'Nasi kucing tiga, sambalnya banyak.',item:'🍙',price:9000},
+ {id:'nenek2',img:'assets/pelanggan-nenek-flip.jpg',order:'Wedang jahe. Gulanya pisah.',item:'🍵',price:6000}];
+const MANUAL=[
+ {h:'00.00',rule:'Tolak yang datang tanpa bayangan.',hint:'Perhatikan tanah di bawah mereka saat berjalan masuk. Manusia punya bayangan. Yang lain tidak.',pen:'Meloloskan satu saja… jangan.'},
+ {h:'01.00',rule:'Tolak yang tidak muncul di CCTV.',hint:'Layar CCTV menyala mulai jam ini. Kalau mejamu penuh tapi layarnya kosong, tolak.',pen:'Dan kalau pintu belakang berderit, tatap sampai tertutup. Jangan berpaling.'},
+ {h:'02.00',rule:'Tolak yang sudah datang malam ini.',hint:'Tidak ada yang kembali dua kali dalam semalam. Tidak ada yang waras.',pen:'Yang kembali bukan pelanggan.'},
+ {h:'03.00',rule:'Tolak yang memanggil namamu.',hint:'Celemekmu tidak ada name tag. Raka. Tidak ada pelanggan yang tahu namamu.',pen:'Kalau dia tahu namamu, dia sudah lama mengikutimu.'},
+ {h:'04.00',rule:'Tolak yang terus tersenyum.',hint:'Senyum manusia berhenti. Senyum mereka tidak.',pen:'Satu jam lagi fajar. Jangan layani yang tersenyum.'}];
+const ANOM=['(tokek berbunyi tujuh kali)','(radio warung menyala sendiri, lalu mati)','(bau melati lewat)','(lampu berkedip dua kali)','(kereta lewat, tapi relnya kosong)','(gelas di rak berdenting sendiri)','(anjing jauh menggonggong, lalu diam)','(jam dinding mundur semenit)','(bayangan lewat di kaca)','(air keran menetes membentuk irama)','(poster kopi senja miring sendiri)','(suara sendok dari dapur kosong)','(angin berhenti total)','(kucing menatap sudut kosong)','(telepon warung berdering sekali)','(bau kopi dari gelas kosong)','(langkah di atap)','(cermin berembun dari dalam)','(seseorang bersenandung jauh)','(semua suara hilang tiga detik)'];
+let S=null,vol=+(localStorage.wkVol??.8),seenAnom=new Set(JSON.parse(localStorage.wkAnom||'[]'));
+$('best').textContent=localStorage.wkBest?('Skor terbaik: '+localStorage.wkBest+'/16 benar'):'';
+const sfx={};['jeritan','bel','derit','ketukan','langkah','pintu','cekikikan','napas','tokek','motor'].forEach(n=>{const a=new Audio('assets/sfx/'+n+'.mp3');a.preload='auto';sfx[n]=a});
+function play(n,v){try{const a=sfx[n];a.currentTime=0;a.volume=Math.min(1,(v??.8)*vol);a.play().catch(()=>{})}catch(e){}}
+function caption(t,ms){const c=$('caption');c.textContent=t;c.style.display='block';clearTimeout(c._t);c._t=setTimeout(()=>c.style.display='none',ms||3600)}
+function fmt(m){return String(Math.floor(m/60)).padStart(2,'0')+'.'+String(Math.floor(m%60)).padStart(2,'0')}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function typeLine(t){const el=$('line');el.textContent='';clearInterval(el._i);let i=0;
+ el._i=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(el._i)},26)}
+function hud(){$('clock').textContent=fmt(S.min);
+ [...$('lamps').children].forEach((e,i)=>e.className=i<S.lights?'':'off');
+ $('dark').style.opacity=[0,.3,.58,.9][3-Math.max(0,S.lights)]||0;
+ const h=Math.min(4,S.hour);$('note').style.display='block';
+ $('noteTxt').innerHTML=MANUAL.slice(0,h+1).map((m,i)=>(i+1)+'. '+m.rule.replace('Tolak ','')).join('<br>');
+ $('cctv').style.display=S.hour>=1&&S.phase!=='menu'?'block':'none'}
+function card(html){$('card').innerHTML=html;$('overlay').style.display='flex'}
+function hideCard(){$('overlay').style.display='none'}
+function startFlow(){$('menu').style.display='none';$('end').style.display='none';
+ card('<h2>🔊 Atur volume</h2><p>Suara terkeras di game ini adalah jeritan jumpscare. Dengarkan dulu, atur sampai pas.</p>'+
+ '<input type="range" id="volRange" min="0" max="100" value="'+Math.round(vol*100)+'">'+
+ '<button id="volTest" style="background:#444">▶ Putar suara terkeras</button>'+
+ '<button id="volOk">Pas. Mulai shift</button>');
+ $('volRange').oninput=e=>{vol=e.target.value/100;localStorage.wkVol=vol};
+ $('volTest').onclick=()=>play('jeritan',1);
+ $('volOk').onclick=()=>{hideCard();newGame()}}
+function buildRun(){const list=[];let pool=shuffle([...FACES]),seen=[];
+ for(let h=0;h<5;h++)for(let k=0;k<3;k++){let face,creature=Math.random()<.45;
+  if(h===2&&creature&&seen.length)face=seen[Math.random()*seen.length|0];
+  else{face=pool.pop()||FACES[Math.random()*FACES.length|0];if(!pool.length)pool=shuffle([...FACES])}
+  list.push({face,creature,hour:h,min:h*60+8+k*17+(Math.random()*6|0),repeat:h===2&&creature});
+  if(!seen.includes(face))seen.push(face)}
+ list.push({face:pool.pop()||FACES[0],creature:Math.random()<.5,hour:4,min:290,final:true});
+ return list}
+function newGame(){S={min:0,hour:0,lights:3,idx:0,right:0,rejectedHuman:0,sales:0,cur:null,phase:'manual',
+ over:false,done:false,looking:false,paused:false,cause:'',list:buildRun(),doorDone:{}};
+ $('jump').style.display='none';$('blackout').style.display='none';$('hand').style.opacity=0;$('watcher').style.opacity=0;
+ $('table').style.display='block';hud();manualCard(0)}
+function manualCard(h){S.hour=h;S.min=h*60;S.phase='manual';hud();const m=MANUAL[h];
+ card('<div style="letter-spacing:2px;font-weight:800;color:#0f766e">BUKU MANUAL — '+m.h+'</div><h2>Aturan jam ini</h2>'+
+ '<p class="rule">'+m.rule+'</p><p>'+m.hint+'</p><p><i>'+m.pen+'</i></p>'+
+ '<p style="font-size:15px">Salah layani = tamat. Salah tolak = satu lampu padam.</p>'+
+ '<button id="ack">Mengerti. Lanjut.</button>');
+ $('ack').onclick=()=>{hideCard();nextCustomer()}}
 function nextCustomer(){if(S.over)return;
- if(S.idx>=CUSTOMERS.length){S.min=300;updateHUD();return finish(true)}
- const c=CUSTOMERS[S.idx++];S.cur=c;S.min=c.min;S.phase='approach';S.looking=false;
- updateHUD();
- if(S.idx>1){caption('(aturan baru jam '+fmt(Math.floor(c.min/60)*60)+' — baca buku catatan)',4200);
-  tone(196,1.2,'triangle',.06);showRules(true);setTimeout(()=>showRules(false),5000)}
- $('btns').style.display='none';$('mirror').style.display='none';$('backImg').style.display='none';
- $('line').textContent='(seseorang datang dari arah rel...)';$('cue').textContent='';
- $('poster').src=c.poster;vid.poster=c.poster;
- if(vid.getAttribute('src')!==c.src){vid.src=c.src}
- vid.currentTime=0;vid.muted=true;vid.playsInline=true;
- const p=vid.play();if(p)p.catch(()=>{});
- caption(c.cap,3000);
- clearTimeout(S._arr);S._arr=setTimeout(arrive,c.arriveAt*1000)}
-vid.addEventListener('timeupdate',()=>{ /* loop bagian idle saja */
- if(!S||!S.cur||S.phase!=='counter')return;
- if(vid.duration&&vid.currentTime>=vid.duration-0.15){vid.currentTime=S.cur.idleFrom;vid.play().catch(()=>{})}});
-vid.addEventListener('ended',()=>{if(S&&S.cur&&S.phase==='counter'){vid.currentTime=S.cur.idleFrom;vid.play().catch(()=>{})}});
-function arrive(){if(!S||S.over||S.phase!=='approach')return;S.phase='counter';
- const c=S.cur;$('line').textContent='“'+c.line+'”';$('cue').textContent=c.cue;
- $('mirror').style.display='block';$('mirrorImg').src=c.mirror;
- $('btns').style.display='flex';tone(880,.35,'sine',.05);caption('(bel warung berbunyi)')}
-function lookBack(){if(!S.cur||S.over||S.phase!=='counter')return;
- if(S.looking)return returnFront();
- S.looking=true;vid.pause();$('backImg').style.display='block';$('mirror').style.display='none';showRules(false);
- $('bServe').disabled=true;$('bRefuse').disabled=true;$('bBack').textContent='↩ Kembali ke depan';
- $('line').textContent='(dapur warung. kompor masih menyala. pintu belakang tertutup.)';$('cue').textContent='';
- caption('(tidak ada siapa-siapa. katanya.)');tone(140,.6,'triangle',.05);
- clearTimeout(S._lookT);S._lookT=setTimeout(()=>{if(S.looking&&!S.over)returnFront()},6000)}
-function returnFront(){if(!S||!S.cur)return;S.looking=false;clearTimeout(S._lookT);
- $('backImg').style.display='none';$('mirror').style.display='block';vid.play().catch(()=>{});
- $('bServe').disabled=false;$('bRefuse').disabled=false;$('bBack').textContent='👀 Lihat belakang';
- $('line').textContent='“'+S.cur.line+'”';$('cue').textContent=S.cur.cue;
- caption('(pelanggan itu masih menatapmu.)')}
-function resolve(note){clearTimeout(S._arr);clearTimeout(S._lookT);S.looking=false;
+ if(S.idx>=S.list.length)return dawn();
+ const c=S.list[S.idx];S.cur=c;
+ if(c.hour>S.hour&&!c.final)return manualCard(c.hour);
+ S.hour=c.hour;S.min=c.min;S.phase='approach';S.looking=false;hud();
+ $('btns').style.display='none';$('item').style.display='none';$('patienceWrap').style.display='none';
  $('backImg').style.display='none';
- $('bServe').disabled=false;$('bRefuse').disabled=false;$('bBack').textContent='👀 Lihat belakang';
- S.cur=null;S.phase='idle';$('btns').style.display='none';$('cue').textContent='';
- if(note)$('line').textContent=note;
- if(!S.over)setTimeout(nextCustomer,1900)}
-function loseLight(why){S.lights--;updateHUD();caption('(satu lampu warung padam — '+why+')',4200);
- if(S.lights<=0){S.cause='semua lampu padam';die()}}
-function serve(){if(!S.cur||S.over||S.phase!=='counter'||S.looking)return;
- if(S.cur.creature){S.cause='melayani yang bukan manusia';return die()}
- S.right++;S.sales+=5000;tone(1320,.25,'sine',.06);
- resolve('“Makasih, Mas.” (dia pergi ke arah rel)')}
-function refuse(){if(!S.cur||S.over||S.phase!=='counter'||S.looking)return;
- if(S.cur.creature){S.right++;resolve('“...” (dia pergi. langkahnya tidak terdengar)')}
- else{loseLight('menolak manusia');if(!S.over)resolve('“...saya manusia, Mas.”')}}
-function die(){if(S.over)return;S.over=true;clearTimeout(S._arr);clearTimeout(S._lookT);
- vid.pause();$('mirrorZoom').style.display='none';showRules(false);
- const f=$('flash');f.style.opacity=1;setTimeout(()=>f.style.opacity=0,70);
- const j=$('jump');j.style.display='block';$('jumpTxt').style.display='flex';
- j.animate([{transform:'scale(1.25) translate(14px,-10px)'},{transform:'scale(1.08) translate(-16px,12px)'},
-  {transform:'scale(1.18) translate(10px,8px)'},{transform:'scale(1.05)'}],{duration:650,easing:'steps(6)'});
- scream();setTimeout(()=>finish(false),2600)}
-function finish(survived){if(S._done)return;S._done=true;S.over=true;vid.pause();
- $('jump').style.display='none';$('jumpTxt').style.display='none';
- $('btns').style.display='none';showRules(false);
+ const f=c.face;$('custWrap').style.display='flex';vid.style.opacity=1;
+ if(f.video){if(vid.getAttribute('src')!==f.video)vid.src=f.video;vid.poster=f.img;vid.currentTime=0;vid.muted=true;vid.playsInline=true;vid.play().catch(()=>{})}
+ else{vid.removeAttribute('src');vid.poster=f.img;vid.load()}
+ vid.style.transform='scale(.45) translateY(6%)';vid.style.filter='brightness(.35)';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{vid.style.transform='scale(1)';vid.style.filter='brightness(.92)'}));
+ $('shadow').style.display=c.creature?'none':'block';
+ $('cctvImg').src=c.creature?'assets/warung.jpg':f.img;
+ typeLine('(seseorang datang dari arah rel…)');
+ caption(c.creature?'(...tidak ada suara langkah)':'(langkah kaki mendekat)',4200);
+ if(!c.creature)play('langkah',.5);
+ maybeAnomaly();maybeDoor();
+ clearTimeout(S._arr);S._arr=setTimeout(arrive,6000)}
+function arrive(){if(!S||S.over||S.phase!=='approach')return;S.phase='counter';const c=S.cur,f=c.face;
+ play('bel',.6);caption('(bel warung berbunyi)');
+ $('item').textContent=f.item;$('item').style.display='block';
+ let line='“'+f.order+'”';
+ if(c.hour===3&&c.creature)line='“'+f.order.replace(/\.$/,'')+', Raka.”';
+ if(c.repeat)line='“Saya balik lagi. '+f.order+'”';
+ if(c.hour===4&&c.creature)line='“'+f.order+'” 😀';
+ typeLine(line);
+ if(c.hour===4&&c.creature)caption('(senyumnya tidak berhenti. tidak berkedip.)',4200);
+ $('btns').style.display='flex';$('patienceWrap').style.display='block';S.pat=30;
+ clearInterval(S._pat);S._pat=setInterval(()=>{if(S.paused||S.phase!=='counter')return;
+  S.pat-=.1;$('patience').style.width=Math.max(0,S.pat/30*100)+'%';
+  $('patience').style.background=S.pat<8?'#dc2626':'#ffd75e';
+  if(S.pat<=0){clearInterval(S._pat);timeout()}},100)}
+vid.addEventListener('timeupdate',()=>{if(!S||!S.cur||S.phase!=='counter')return;
+ const f=S.cur.face;if(f.video&&vid.duration&&vid.currentTime>=vid.duration-.15){vid.currentTime=f.idle;vid.play().catch(()=>{})}});
+function maybeAnomaly(){if(Math.random()>.45)return;const i=Math.random()*ANOM.length|0;
+ setTimeout(()=>{if(S.over)return;caption(ANOM[i],4000);
+  if(!seenAnom.has(i)){seenAnom.add(i);localStorage.wkAnom=JSON.stringify([...seenAnom]);
+   setTimeout(()=>caption('(anomali tercatat '+seenAnom.size+'/20)',3000),4100)}},2500)}
+function maybeDoor(){if(S.hour<1||S.doorDone[S.hour]||Math.random()>.55)return;S.doorDone[S.hour]=1;
+ setTimeout(()=>{if(S.over||S.phase==='manual')return;S.door=true;play('derit',.9);
+  caption('(pintu belakang berderit… tatap sampai tertutup!)',5000);
+  S._doorT=setTimeout(()=>{if(S.door&&!S.over){S.door=false;loseLight('pintu belakang dibiarkan');caption('(sesuatu masuk. satu lampu padam)',4200)}},7000)},9000)}
+function lookBack(){if(!S||S.over||S.phase==='manual')return;
+ if(S.looking)return returnFront();
+ S.looking=true;$('backImg').style.display='block';play('pintu',.5);
+ typeLine(S.door?'(pintu belakang terbuka sedikit… tatap. jangan berpaling.)':'(dapur warung. kompor menyala. pintu belakang tertutup.)');
+ caption(S.door?'(deritnya melambat…)':'(tidak ada siapa-siapa. katanya.)');
+ $('bServe').disabled=true;$('bRefuse').disabled=true;$('bBack').textContent='↩ Kembali';
+ if(S.door){S._stare=setTimeout(()=>{if(S.looking&&S.door){S.door=false;clearTimeout(S._doorT);
+   play('pintu',.8);caption('(pintu tertutup sendiri. klik.)',3600);
+   typeLine('(tertutup. untuk sekarang.)')}},3000)}}
+function returnFront(){if(!S)return;S.looking=false;clearTimeout(S._stare);
+ $('backImg').style.display='none';$('bServe').disabled=false;$('bRefuse').disabled=false;
+ $('bBack').textContent='👀 Lihat belakang';
+ if(S.phase==='counter'&&S.cur)typeLine('“'+S.cur.face.order+'”')}
+function cleanup(){clearTimeout(S._arr);clearInterval(S._pat);S.looking=false;
+ $('backImg').style.display='none';$('btns').style.display='none';$('patienceWrap').style.display='none';
+ $('bServe').disabled=false;$('bRefuse').disabled=false;$('bBack').textContent='👀 Lihat belakang'}
+function leave(note){cleanup();typeLine(note);vid.style.opacity=0;$('shadow').style.display='none';$('item').style.display='none';
+ S.idx++;S.phase='idle';setTimeout(()=>{if(!S.over)nextCustomer()},2100)}
+function loseLight(why){S.lights--;hud();play('pintu',.7);
+ if(S.lights<=0&&!S.over){S.cause='semua lampu padam ('+why+')';setTimeout(()=>die(false),900)}}
+function serve(){if(!S.cur||S.over||S.phase!=='counter'||S.looking)return;const c=S.cur;
+ if(c.creature){S.cause='melayani yang bukan manusia';cleanup();
+  typeLine('“Terima kasih.”');vid.style.opacity=0;$('item').style.display='none';
+  setTimeout(()=>{if(!S.over)die(true)},2600);return}
+ S.right++;S.sales+=c.face.price;play('bel',.4);
+ leave('“Makasih, Mas.” (dia pergi ke arah rel)')}
+function refuse(){if(!S.cur||S.over||S.phase!=='counter'||S.looking)return;const c=S.cur;
+ if(c.creature){S.right++;play('cekikikan',.35);
+  $('hand').style.opacity=.85;$('watcher').style.opacity=.9;
+  document.body.animate([{filter:'brightness(1)'},{filter:'brightness(.3)'},{filter:'brightness(1.4)'},{filter:'brightness(1)'}],{duration:500});
+  caption('(cap tangan di kaca. di seberang jalan, dia berdiri menatap.)',4600);
+  leave('“...”')}
+ else{S.rejectedHuman++;loseLight('menolak manusia');
+  if(!S.over)leave('“...saya manusia, Mas.” (satu lampu padam)')}}
+function timeout(){if(S.over||S.phase!=='counter')return;S.rejectedHuman++;
+ loseLight('pelanggan menunggu terlalu lama');
+ if(!S.over)leave('(dia pergi. satu lampu padam)')}
+function die(jump){if(S.over)return;S.over=true;cleanup();hideCard();vid.pause();
+ if(jump){$('blackout').style.display='block';play('napas',.9);
+  setTimeout(()=>{$('blackout').style.display='none';const j=$('jump');
+   j.src=['assets/jumpscare.jpg','assets/jumpscare-2.jpg','assets/jumpscare-3.jpg'][Math.random()*3|0];
+   j.style.display='block';play('jeritan',1);
+   j.animate([{transform:'scale(1.3) translate(16px,-12px)'},{transform:'scale(1.1) translate(-18px,14px)'},{transform:'scale(1.22) translate(10px,8px)'},{transform:'scale(1.05)'}],{duration:800,easing:'steps(7)'});
+   setTimeout(()=>finish(false),2800)},1400)}
+ else finish(false)}
+function dawn(){S.min=300;S.hour=5;hud();finish(true)}
+function finish(survived){if(S.done)return;S.done=true;S.over=true;cleanup();
+ $('jump').style.display='none';$('blackout').style.display='none';$('custWrap').style.display='none';
+ const best=Math.max(S.right,+(localStorage.wkBest||0));localStorage.wkBest=best;
  $('receipt').innerHTML='<h2>WARUNG KOPI</h2><div style="text-align:center">pinggir rel — shift terakhir</div><hr>'+
- 'jam terakhir : '+fmt(S.min)+'<br>keputusan benar: '+S.right+'/'+CUSTOMERS.length+
- '<br>lampu tersisa : '+Math.max(0,S.lights)+'/3<br>penjualan     : Rp'+S.sales.toLocaleString('id-ID')+
- '<hr>'+(survived?'05.00. Azan subuh. Kamu masih di sini.<br>Warung tutup. Pulanglah, Raka.'
+ 'jam terakhir     : '+fmt(S.min)+'<br>keputusan benar  : '+S.right+'/16'+
+ '<br>manusia ditolak  : '+S.rejectedHuman+'<br>lampu tersisa    : '+Math.max(0,S.lights)+'/3'+
+ '<br>penjualan        : Rp'+S.sales.toLocaleString('id-ID')+
+ '<br>anomali terlihat : '+seenAnom.size+'/20<hr>'+
+ (survived?'05.00. Azan subuh. Kamu masih di sini.<br>Warung tutup. Pulanglah, Raka.'
   :'Penyebab: '+S.cause+'.<br>Warung tetap buka. Penjaganya yang baru... bukan kamu.')+
- '<hr><div style="text-align:center">KOPI SENJA — yang pulang, biar pulang</div>';
+ '<hr><div style="text-align:center">KOPI SENJA — yang pulang, biar pulang<br>kid99hub.github.io/warung-kopi-malam</div>';
  $('end').style.display='flex'}
-$('btnStart').onclick=()=>{audio();newGame()};
-$('btnAgain').onclick=()=>newGame();
+$('btnStart').onclick=startFlow;
+$('btnAgain').onclick=()=>{$('end').style.display='none';newGame()};
 $('bServe').onclick=serve;$('bRefuse').onclick=refuse;$('bBack').onclick=lookBack;
-$('rulesBtn').onclick=()=>showRules($('rules').style.display!=='block');
-$('rulesClose').onclick=()=>showRules(false);
-$('btnShare').onclick=()=>{const t=$('receipt').innerText+'\nMain: https://kid99hub.github.io/warung-kopi-malam/';
- if(navigator.clipboard)navigator.clipboard.writeText(t);$('btnShare').textContent='✓ Struk tersalin'};
-$('mirror').onclick=()=>{$('mirrorZoomImg').src=$('mirrorImg').src;$('mirrorZoom').style.display='block';tone(660,.2,'sine',.04)};
-$('mirrorZoom').onclick=()=>{$('mirrorZoom').style.display='none'};
-vid.onclick=()=>{if(S&&S.phase==='approach'&&!S.over)arrive()};
-window.__WK={get S(){return S},newGame,serve,refuse,lookBack,returnFront,nextCustomer,finish,arrive};
+$('pauseBtn').onclick=()=>{if(!S||S.over)return;S.paused=!S.paused;
+ $('pauseBtn').textContent=S.paused?'▶':'❚❚';
+ if(S.paused){vid.pause();card('<h2>⏸ Jeda</h2><p>Shift berhenti sebentar. Mereka menunggu.</p><button id="resume">Lanjut shift</button>');
+  $('resume').onclick=()=>{hideCard();S.paused=false;$('pauseBtn').textContent='❚❚';vid.play().catch(()=>{})}}};
+$('btnShare').onclick=async()=>{const t=$('receipt').innerText;
+ try{if(navigator.share)await navigator.share({text:t});else throw 0}
+ catch(e){if(navigator.clipboard)navigator.clipboard.writeText(t);$('btnShare').textContent='✓ Struk tersalin'}};
+window.__WK={get S(){return S},newGame,serve,refuse,lookBack,returnFront,arrive,nextCustomer,finish,startFlow,manualCard};
 </script></body></html>
