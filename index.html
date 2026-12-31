@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 #bRefuse{flex:2;background:#b91c1c}#bServe{flex:2;background:#0f766e}
 #bBack{flex:1.35;background:#1d3557;border:3px solid #ffd75e!important;font-size:17px!important;line-height:1.15;min-height:66px;box-shadow:0 0 0 2px #000,0 6px 18px rgba(0,0,0,.8)}
 .screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(klip-v7/01-satpam.jpg) center/cover}
+#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(klip-v10/manusia-a.jpg) center/cover}
 #menu h1{font-size:clamp(42px,11vw,82px);margin:0;letter-spacing:3px;font-weight:900;text-shadow:0 4px 24px #000}
 #menu .sub{letter-spacing:6px;font-weight:800}
 #menu p{max-width:560px;line-height:1.6;font-size:17px;text-shadow:0 2px 8px #000}
@@ -85,18 +85,12 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 <script>
 const $=id=>document.getElementById(id),vid=$('cust');
 const FACES=[
- {id:'satpam',video:'klip-v7/01-satpam.mp4',img:'klip-v7/01-satpam.jpg',idle:3.6,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
- {id:'ibu',video:'klip-v7/02-ibu-warteg.mp4',img:'klip-v7/02-ibu-warteg.jpg',idle:3.6,order:'Teh tawar hangat, Nak.',item:'🍵',price:4000},
- {id:'pria-jaket',video:'klip-v7/03-antrean-a.mp4',img:'klip-v7/03-antrean-a.jpg',idle:3.6,order:'Kopi susu. Yang panas.',item:'☕',price:8000},
- {id:'pemuda-kaos',video:'klip-v7/04-antrean-b.mp4',img:'klip-v7/04-antrean-b.jpg',idle:3.6,order:'Indomie goreng, pedas.',item:'🍜',price:12000},
- {id:'pria-kaos-abu',video:'klip-v7/05-tuang-kopi.mp4',img:'klip-v7/05-tuang-kopi.jpg',idle:3.6,order:'Es teh sama gorengan dua.',item:'🧋',price:7000},
- {id:'batik',video:'klip-v7/06-baru-brand.mp4',img:'klip-v7/06-baru-brand.jpg',idle:3.6,order:'Kopi tubruk. Jangan diaduk.',item:'☕',price:6000},
- {id:'pemuda-kaos-krem',video:'klip-v7/07-aduk-kopi.mp4',img:'klip-v7/07-aduk-kopi.jpg',idle:3.6,order:'Nasi kucing tiga, sambalnya banyak.',item:'🍙',price:9000},
- {id:'hijab-biru',video:'klip-v7/09-antre-maju.mp4',img:'klip-v7/09-antre-maju.jpg',idle:3.6,order:'Wedang jahe. Gulanya pisah.',item:'🍵',price:6000}];
+ {id:'manusia-a',video:'klip-v10/manusia-a.mp4',img:'klip-v10/manusia-a.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
+ {id:'manusia-c',video:'klip-v10/manusia-c.mp4',img:'klip-v10/manusia-c.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000}];
 const SHADOW_FACES=[
- {id:'manusia-bayangan-1',video:'klip-v9/manusia-bayangan-1.mp4',img:'klip-v9/manusia-bayangan-1.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000,creature:false},
- {id:'manusia-bayangan-2',video:'klip-v9/manusia-bayangan-2.mp4',img:'klip-v9/manusia-bayangan-2.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000,creature:false},
- {id:'makhluk-tanpa-bayangan',video:'klip-v9/makhluk-tanpa-bayangan.mp4',img:'klip-v9/makhluk-tanpa-bayangan.jpg',idle:4.0,order:'Kopi. Yang paling pahit.',item:'☕',price:5000,creature:true}];
+ {id:'manusia-a',video:'klip-v10/manusia-a.mp4',img:'klip-v10/manusia-a.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000,creature:false},
+ {id:'manusia-c',video:'klip-v10/manusia-c.mp4',img:'klip-v10/manusia-c.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000,creature:false},
+ {id:'makhluk-b',video:'klip-v10/makhluk-b.mp4',img:'klip-v10/makhluk-b.jpg',idle:4.0,order:'Kopi. Yang paling pahit.',item:'☕',price:5000,creature:true}];
 const MANUAL=[
  {h:'00.00',rule:'Tolak yang datang tanpa bayangan.',hint:'Perhatikan tanah di belakang mereka saat berjalan masuk dari jalan gelap: manusia menarik bayangan hitam panjang yang jelas di tanah. Makhluk tidak — tanah di belakang kakinya kosong.',pen:'Meloloskan satu saja… jangan.'},
  {h:'01.00',rule:'Tolak yang tidak muncul di CCTV.',hint:'Layar CCTV menyala mulai jam ini. Kalau mejamu penuh tapi layarnya kosong, tolak.',pen:'Dan kalau pintu belakang berderit, tatap sampai tertutup. Jangan berpaling.'},
