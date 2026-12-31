@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Warung Kopi — Shift Terakhir</title><!-- v7 klip POV -->
+<title>Warung Kopi — Shift Terakhir</title><!-- v8 bayangan jelas + tombol belakang -->
 <meta name="description" content="Jaga warung kopi 00.00–05.00. Layani manusia. Tolak yang bukan.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -10,7 +10,10 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 #bg{z-index:0;filter:brightness(.85)}
 #custWrap{position:absolute;z-index:2;inset:0;display:none;align-items:flex-end;justify-content:center;pointer-events:none}
 #cust{width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:50% 100%;transition:transform 6s linear,opacity .8s;filter:brightness(.92)}
-#shadow{position:absolute;z-index:1;left:50%;bottom:9%;width:46%;height:6%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 70%);display:none}
+#shadow{position:absolute;z-index:4;left:26%;bottom:25.5%;width:min(58vw,360px);height:7.5%;display:none;pointer-events:none;border-radius:50%;filter:blur(5px)}
+#shadow.ada{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.98) 0 36%,rgba(0,0,0,.92) 50%,rgba(0,0,0,.35) 62%,transparent 70%),radial-gradient(ellipse at 50% 50%,rgba(255,232,170,.5) 0 52%,rgba(255,232,170,.22) 72%,transparent 88%);box-shadow:0 10px 24px rgba(0,0,0,.85);animation:shadowDatang 5.2s linear forwards}
+#shadow.tidak{background:radial-gradient(ellipse at 50% 45%,rgba(255,232,170,.42) 0 38%,rgba(255,232,170,.2) 58%,transparent 78%);box-shadow:0 0 34px rgba(255,220,150,.28);animation:shadowDatang 5.2s linear forwards}
+@keyframes shadowDatang{from{transform:translate(-50%,-46px) rotate(-10deg) scale(.42);opacity:.65}to{transform:translate(-50%,0) rotate(-10deg) scale(1);opacity:1}}
 #table{position:absolute;z-index:3;left:0;right:0;bottom:0;height:17%;background:linear-gradient(#4a2f18,#241305);border-top:6px solid #6b4525;display:none}
 #item{position:absolute;z-index:4;left:50%;bottom:11%;transform:translateX(-50%);font-size:52px;display:none;filter:drop-shadow(0 6px 6px #000)}
 #dark{position:absolute;inset:0;z-index:5;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s}
@@ -38,7 +41,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 #btns button{padding:18px 4px;font-size:19px;font-weight:900;font-family:inherit;border-radius:12px;border:0;color:#fff;cursor:pointer}
 #btns button:active{transform:scale(.97)}#btns button:disabled{opacity:.35}
 #bRefuse{flex:2;background:#b91c1c}#bServe{flex:2;background:#0f766e}
-#bBack{flex:1;background:rgba(20,20,25,.92);border:2px solid #8aa6d8!important;font-size:15px!important}
+#bBack{flex:1.35;background:#1d3557;border:3px solid #ffd75e!important;font-size:17px!important;line-height:1.15;min-height:66px;box-shadow:0 0 0 2px #000,0 6px 18px rgba(0,0,0,.8)}
 .screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(klip-v7/01-satpam.jpg) center/cover}
 #menu h1{font-size:clamp(42px,11vw,82px);margin:0;letter-spacing:3px;font-weight:900;text-shadow:0 4px 24px #000}
@@ -95,7 +98,7 @@ const FACES=[
  {id:'pemuda-kaos-krem',video:'klip-v7/07-aduk-kopi.mp4',img:'klip-v7/07-aduk-kopi.jpg',idle:3.6,order:'Nasi kucing tiga, sambalnya banyak.',item:'🍙',price:9000},
  {id:'hijab-biru',video:'klip-v7/09-antre-maju.mp4',img:'klip-v7/09-antre-maju.jpg',idle:3.6,order:'Wedang jahe. Gulanya pisah.',item:'🍵',price:6000}];
 const MANUAL=[
- {h:'00.00',rule:'Tolak yang datang tanpa bayangan.',hint:'Perhatikan tanah di bawah mereka saat berjalan masuk. Manusia punya bayangan. Yang lain tidak.',pen:'Meloloskan satu saja… jangan.'},
+ {h:'00.00',rule:'Tolak yang datang tanpa bayangan.',hint:'Perhatikan tanah di samping kiri mereka saat mereka berjalan masuk: manusia menarik bayangan hitam panjang di tanah. Yang lain tanahnya tetap terang, kosong.',pen:'Meloloskan satu saja… jangan.'},
  {h:'01.00',rule:'Tolak yang tidak muncul di CCTV.',hint:'Layar CCTV menyala mulai jam ini. Kalau mejamu penuh tapi layarnya kosong, tolak.',pen:'Dan kalau pintu belakang berderit, tatap sampai tertutup. Jangan berpaling.'},
  {h:'02.00',rule:'Tolak yang sudah datang malam ini.',hint:'Tidak ada yang kembali dua kali dalam semalam. Tidak ada yang waras.',pen:'Yang kembali bukan pelanggan.'},
  {h:'03.00',rule:'Tolak yang memanggil namamu.',hint:'Celemekmu tidak ada name tag. Raka. Tidak ada pelanggan yang tahu namamu.',pen:'Kalau dia tahu namamu, dia sudah lama mengikutimu.'},
@@ -149,13 +152,13 @@ function nextCustomer(){if(S.over)return;
  const c=S.list[S.idx];S.cur=c;
  if(c.hour>S.hour&&!c.final)return manualCard(c.hour);
  S.hour=c.hour;S.min=c.min;S.phase='approach';S.looking=false;hud();
- $('btns').style.display='none';$('item').style.display='none';$('patienceWrap').style.display='none';
+ $('btns').style.display='flex';$('bServe').disabled=true;$('bRefuse').disabled=true;$('bBack').disabled=false;$('bBack').textContent='👀 Lihat belakang';$('item').style.display='none';$('patienceWrap').style.display='none';
  $('backImg').style.display='none';
  const f=c.face;$('custWrap').style.display='flex';vid.style.opacity=1;
  if(f.video){if(vid.getAttribute('src')!==f.video)vid.src=f.video;vid.poster=f.img;vid.currentTime=0;vid.muted=true;vid.playsInline=true;vid.play().catch(()=>{})}
  else{vid.removeAttribute('src');vid.poster=f.img;vid.load()}
  vid.style.transform='none';vid.style.filter='brightness(.92)';
- $('shadow').style.display=c.creature?'none':'block';
+ const sh=$('shadow');sh.className=c.creature?'tidak':'ada';sh.style.display='block';sh.style.animation='none';void sh.offsetWidth;sh.style.animation='';
  $('cctvImg').src=c.creature?'assets/warung.jpg':f.img;
  typeLine('(seseorang datang dari arah rel…)');
  caption(c.creature?'(...tidak ada suara langkah)':'(langkah kaki mendekat)',4200);
@@ -171,7 +174,7 @@ function arrive(){if(!S||S.over||S.phase!=='approach')return;S.phase='counter';c
  if(c.hour===4&&c.creature)line='“'+f.order+'” 😀';
  typeLine(line);
  if(c.hour===4&&c.creature)caption('(senyumnya tidak berhenti. tidak berkedip.)',4200);
- $('btns').style.display='flex';$('patienceWrap').style.display='block';S.pat=30;
+ $('btns').style.display='flex';if(!S.looking){$('bServe').disabled=false;$('bRefuse').disabled=false}$('bBack').disabled=false;$('patienceWrap').style.display='block';S.pat=30;
  clearInterval(S._pat);S._pat=setInterval(()=>{if(S.paused||S.phase!=='counter')return;
   S.pat-=.1;$('patience').style.width=Math.max(0,S.pat/30*100)+'%';
   $('patience').style.background=S.pat<8?'#dc2626':'#ffd75e';
@@ -200,8 +203,8 @@ function returnFront(){if(!S)return;S.looking=false;clearTimeout(S._stare);
  $('bBack').textContent='👀 Lihat belakang';
  if(S.phase==='counter'&&S.cur)typeLine('“'+S.cur.face.order+'”')}
 function cleanup(){clearTimeout(S._arr);clearInterval(S._pat);S.looking=false;
- $('backImg').style.display='none';$('btns').style.display='none';$('patienceWrap').style.display='none';
- $('bServe').disabled=false;$('bRefuse').disabled=false;$('bBack').textContent='👀 Lihat belakang'}
+ $('backImg').style.display='none';$('btns').style.display='flex';$('patienceWrap').style.display='none';
+ $('bServe').disabled=true;$('bRefuse').disabled=true;$('bBack').disabled=false;$('bBack').textContent='👀 Lihat belakang'}
 function leave(note){cleanup();typeLine(note);vid.style.opacity=0;$('shadow').style.display='none';$('item').style.display='none';
  S.idx++;S.phase='idle';setTimeout(()=>{if(!S.over)nextCustomer()},2100)}
 function loseLight(why){S.lights--;hud();play('pintu',.7);
@@ -233,7 +236,7 @@ function die(jump){if(S.over)return;S.over=true;cleanup();hideCard();vid.pause()
  else finish(false)}
 function dawn(){S.min=300;S.hour=5;hud();finish(true)}
 function finish(survived){if(S.done)return;S.done=true;S.over=true;cleanup();
- $('jump').style.display='none';$('blackout').style.display='none';$('custWrap').style.display='none';
+ $('jump').style.display='none';$('blackout').style.display='none';$('custWrap').style.display='none';$('btns').style.display='none';$('shadow').style.display='none';
  const best=Math.max(S.right,+(localStorage.wkBest||0));localStorage.wkBest=best;
  $('receipt').innerHTML='<h2>WARUNG KOPI</h2><div style="text-align:center">pinggir rel — shift terakhir</div><hr>'+
  'jam terakhir     : '+fmt(S.min)+'<br>keputusan benar  : '+S.right+'/16'+
