@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Warung Kopi — Shift Terakhir</title><!-- v11 regen: manusia bayangan jelas, makhluk kepala normal tanpa bayangan, 48fps smooth -->
+<title>Warung Kopi — Shift Terakhir</title><!-- v12: makhluk tanah kosong tanpa bayangan di semua frame, 48fps smooth -->
 <meta name="description" content="Jaga warung kopi 00.00–05.00. Layani manusia. Tolak yang bukan.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 #bRefuse{flex:2;background:#b91c1c}#bServe{flex:2;background:#0f766e}
 #bBack{flex:1.35;background:#1d3557;border:3px solid #ffd75e!important;font-size:17px!important;line-height:1.15;min-height:66px;box-shadow:0 0 0 2px #000,0 6px 18px rgba(0,0,0,.8)}
 .screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(klip-v11/manusia-a.jpg) center/cover}
+#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(klip-v12/manusia-a.jpg) center/cover}
 #menu h1{font-size:clamp(42px,11vw,82px);margin:0;letter-spacing:3px;font-weight:900;text-shadow:0 4px 24px #000}
 #menu .sub{letter-spacing:6px;font-weight:800}
 #menu p{max-width:560px;line-height:1.6;font-size:17px;text-shadow:0 2px 8px #000}
@@ -85,12 +85,12 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 <script>
 const $=id=>document.getElementById(id),vid=$('cust');
 const FACES=[
- {id:'manusia-a',video:'klip-v11/manusia-a.mp4',img:'klip-v11/manusia-a.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
- {id:'manusia-c',video:'klip-v11/manusia-c.mp4',img:'klip-v11/manusia-c.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000}];
+ {id:'manusia-a',video:'klip-v12/manusia-a.mp4',img:'klip-v12/manusia-a.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
+ {id:'manusia-c',video:'klip-v12/manusia-c.mp4',img:'klip-v12/manusia-c.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000}];
 const SHADOW_FACES=[
- {id:'manusia-a',video:'klip-v11/manusia-a.mp4',img:'klip-v11/manusia-a.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000,creature:false},
- {id:'manusia-c',video:'klip-v11/manusia-c.mp4',img:'klip-v11/manusia-c.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000,creature:false},
- {id:'makhluk-b',video:'klip-v11/makhluk-b.mp4',img:'klip-v11/makhluk-b.jpg',idle:2.7,arrive:3400,order:'Kopi. Yang paling pahit.',item:'☕',price:5000,creature:true}];
+ {id:'manusia-a',video:'klip-v12/manusia-a.mp4',img:'klip-v12/manusia-a.jpg',idle:4.0,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000,creature:false},
+ {id:'manusia-c',video:'klip-v12/manusia-c.mp4',img:'klip-v12/manusia-c.jpg',idle:4.0,order:'Teh tawar hangat, Mas.',item:'🍵',price:4000,creature:false},
+ {id:'makhluk-b',video:'klip-v12/makhluk-b.mp4',img:'klip-v12/makhluk-b.jpg',idle:4.0,arrive:5200,order:'Kopi. Yang paling pahit.',item:'☕',price:5000,creature:true}];
 const MANUAL=[
  {h:'00.00',rule:'Tolak yang datang tanpa bayangan.',hint:'Perhatikan tanah di belakang mereka saat berjalan masuk dari jalan gelap: manusia menarik bayangan hitam panjang yang jelas di tanah. Makhluk tidak — tanah di belakang kakinya kosong.',pen:'Meloloskan satu saja… jangan.'},
  {h:'01.00',rule:'Tolak yang tidak muncul di CCTV.',hint:'Layar CCTV menyala mulai jam ini. Kalau mejamu penuh tapi layarnya kosong, tolak.',pen:'Dan kalau pintu belakang berderit, tatap sampai tertutup. Jangan berpaling.'},
