@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Warung Kopi — Shift Terakhir</title>
+<title>Warung Kopi — Shift Terakhir</title><!-- v7 klip POV -->
 <meta name="description" content="Jaga warung kopi 00.00–05.00. Layani manusia. Tolak yang bukan.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 #bRefuse{flex:2;background:#b91c1c}#bServe{flex:2;background:#0f766e}
 #bBack{flex:1;background:rgba(20,20,25,.92);border:2px solid #8aa6d8!important;font-size:15px!important}
 .screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(assets/warung.jpg) center/cover}
+#menu{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.82)),url(klip-v7/01-satpam.jpg) center/cover}
 #menu h1{font-size:clamp(42px,11vw,82px);margin:0;letter-spacing:3px;font-weight:900;text-shadow:0 4px 24px #000}
 #menu .sub{letter-spacing:6px;font-weight:800}
 #menu p{max-width:560px;line-height:1.6;font-size:17px;text-shadow:0 2px 8px #000}
@@ -86,14 +86,14 @@ html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;font-f
 <script>
 const $=id=>document.getElementById(id),vid=$('cust');
 const FACES=[
- {id:'ojek',video:'klip-bukti/ojek-manusia.mp4',img:'klip-bukti/ojek-poster.jpg',idle:6,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
- {id:'nenek',video:'klip-bukti/nenek-makhluk.mp4',img:'klip-bukti/nenek-poster.jpg',idle:3,order:'Teh tawar hangat, Nak.',item:'🍵',price:4000},
- {id:'jas',img:'assets/pelanggan-jas.jpg',order:'Kopi susu. Yang panas.',item:'☕',price:8000},
- {id:'merah',img:'assets/pelanggan-merah.jpg',order:'Indomie goreng, pedas.',item:'🍜',price:12000},
- {id:'jas2',img:'assets/pelanggan-jas-flip.jpg',order:'Es teh sama gorengan dua.',item:'🧋',price:7000},
- {id:'merah2',img:'assets/pelanggan-merah-flip.jpg',order:'Kopi tubruk. Jangan diaduk.',item:'☕',price:6000},
- {id:'ojek2',img:'assets/pelanggan-ojek.jpg',order:'Nasi kucing tiga, sambalnya banyak.',item:'🍙',price:9000},
- {id:'nenek2',img:'assets/pelanggan-nenek-flip.jpg',order:'Wedang jahe. Gulanya pisah.',item:'🍵',price:6000}];
+ {id:'satpam',video:'klip-v7/01-satpam.mp4',img:'klip-v7/01-satpam.jpg',idle:3.6,order:'Kopi hitam satu. Gulanya dikit aja.',item:'☕',price:5000},
+ {id:'ibu',video:'klip-v7/02-ibu-warteg.mp4',img:'klip-v7/02-ibu-warteg.jpg',idle:3.6,order:'Teh tawar hangat, Nak.',item:'🍵',price:4000},
+ {id:'pria-jaket',video:'klip-v7/03-antrean-a.mp4',img:'klip-v7/03-antrean-a.jpg',idle:3.6,order:'Kopi susu. Yang panas.',item:'☕',price:8000},
+ {id:'pemuda-kaos',video:'klip-v7/04-antrean-b.mp4',img:'klip-v7/04-antrean-b.jpg',idle:3.6,order:'Indomie goreng, pedas.',item:'🍜',price:12000},
+ {id:'pria-kaos-abu',video:'klip-v7/05-tuang-kopi.mp4',img:'klip-v7/05-tuang-kopi.jpg',idle:3.6,order:'Es teh sama gorengan dua.',item:'🧋',price:7000},
+ {id:'batik',video:'klip-v7/06-baru-brand.mp4',img:'klip-v7/06-baru-brand.jpg',idle:3.6,order:'Kopi tubruk. Jangan diaduk.',item:'☕',price:6000},
+ {id:'pemuda-kaos-krem',video:'klip-v7/07-aduk-kopi.mp4',img:'klip-v7/07-aduk-kopi.jpg',idle:3.6,order:'Nasi kucing tiga, sambalnya banyak.',item:'🍙',price:9000},
+ {id:'hijab-biru',video:'klip-v7/09-antre-maju.mp4',img:'klip-v7/09-antre-maju.jpg',idle:3.6,order:'Wedang jahe. Gulanya pisah.',item:'🍵',price:6000}];
 const MANUAL=[
  {h:'00.00',rule:'Tolak yang datang tanpa bayangan.',hint:'Perhatikan tanah di bawah mereka saat berjalan masuk. Manusia punya bayangan. Yang lain tidak.',pen:'Meloloskan satu saja… jangan.'},
  {h:'01.00',rule:'Tolak yang tidak muncul di CCTV.',hint:'Layar CCTV menyala mulai jam ini. Kalau mejamu penuh tapi layarnya kosong, tolak.',pen:'Dan kalau pintu belakang berderit, tatap sampai tertutup. Jangan berpaling.'},
@@ -137,7 +137,7 @@ function buildRun(){const list=[];let pool=shuffle([...FACES]),seen=[];
 function newGame(){S={min:0,hour:0,lights:3,idx:0,right:0,rejectedHuman:0,sales:0,cur:null,phase:'manual',
  over:false,done:false,looking:false,paused:false,cause:'',list:buildRun(),doorDone:{}};
  $('jump').style.display='none';$('blackout').style.display='none';$('hand').style.opacity=0;$('watcher').style.opacity=0;
- $('table').style.display='block';hud();manualCard(0)}
+ $('table').style.display='none';hud();manualCard(0)}
 function manualCard(h){S.hour=h;S.min=h*60;S.phase='manual';hud();const m=MANUAL[h];
  card('<div style="letter-spacing:2px;font-weight:800;color:#0f766e">BUKU MANUAL — '+m.h+'</div><h2>Aturan jam ini</h2>'+
  '<p class="rule">'+m.rule+'</p><p>'+m.hint+'</p><p><i>'+m.pen+'</i></p>'+
@@ -154,15 +154,14 @@ function nextCustomer(){if(S.over)return;
  const f=c.face;$('custWrap').style.display='flex';vid.style.opacity=1;
  if(f.video){if(vid.getAttribute('src')!==f.video)vid.src=f.video;vid.poster=f.img;vid.currentTime=0;vid.muted=true;vid.playsInline=true;vid.play().catch(()=>{})}
  else{vid.removeAttribute('src');vid.poster=f.img;vid.load()}
- vid.style.transform='scale(.45) translateY(6%)';vid.style.filter='brightness(.35)';
- requestAnimationFrame(()=>requestAnimationFrame(()=>{vid.style.transform='scale(1)';vid.style.filter='brightness(.92)'}));
+ vid.style.transform='none';vid.style.filter='brightness(.92)';
  $('shadow').style.display=c.creature?'none':'block';
  $('cctvImg').src=c.creature?'assets/warung.jpg':f.img;
  typeLine('(seseorang datang dari arah rel…)');
  caption(c.creature?'(...tidak ada suara langkah)':'(langkah kaki mendekat)',4200);
  if(!c.creature)play('langkah',.5);
  maybeAnomaly();maybeDoor();
- clearTimeout(S._arr);S._arr=setTimeout(arrive,6000)}
+ clearTimeout(S._arr);S._arr=setTimeout(arrive,5200)}
 function arrive(){if(!S||S.over||S.phase!=='approach')return;S.phase='counter';const c=S.cur,f=c.face;
  play('bel',.6);caption('(bel warung berbunyi)');
  $('item').textContent=f.item;$('item').style.display='block';
